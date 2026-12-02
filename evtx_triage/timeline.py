@@ -94,6 +94,10 @@ class Episode:
 
 def build_episodes(events, findings, gap_minutes=15):
     # split the stream wherever nothing happened for a while, then attach findings
+    if gap_minutes <= 0:
+        raise ValueError("gap_minutes must be positive")
+    if not events:
+        return []
     stream = ordered([event for event in events if event.timestamp is not None])
     if not stream:
         return []
