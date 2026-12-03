@@ -68,6 +68,10 @@ class WindowRule:
         return True
 
     def key_for(self, event):
+        if not self.key_fields:
+            # fall back to record id so unrelated events stay apart
+            rid = event.payload.get("record_id") or getattr(event, "record_id", "")
+            return (str(rid or "").strip().lower(),)
         parts = []
         for field in self.key_fields:
             value = event.payload.get(field) or getattr(event, field, "")
