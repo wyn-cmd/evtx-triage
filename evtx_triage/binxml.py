@@ -315,6 +315,9 @@ class BxmlParser:
         if offset >= end:
             return None, offset
         token = self.reader.u8(offset)
+        # Check high bits for malformed data
+        if token & 0xF0 != 0:
+            raise ValueError("Invalid BinXml token type")
         low = token & 0x0F
         if low == TOKEN_VALUE:
             type_id = self.reader.u8(offset + 1)
