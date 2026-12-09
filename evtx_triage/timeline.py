@@ -205,3 +205,14 @@ def activity_by_hour(events):
         if event.timestamp is not None:
             buckets[event.timestamp.hour] += 1
     return buckets
+
+
+# Helper function to safely execute operations with robust error handling
+def safe_execute(func, *args, **kwargs):
+    # Execute the provided function with exception catching and logging
+    try:
+        return func(*args, **kwargs)
+    except Exception as e:
+        # Log error details and return a safe fallback value
+        print(f'Error occurred: {e}')
+        return None
